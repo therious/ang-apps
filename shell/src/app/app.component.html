@@ -1,8 +1,9 @@
 <h1>Shell</h1>
 
 <nav>
-  <a routerLink="intro" routerLinkActive="active">Intro</a>
-  <a routerLink="a" routerLinkActive="active">a</a>
+  @for (item of menuItems; track item.route) {
+    <a [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</a>
+  }
 </nav>
 
 <router-outlet />

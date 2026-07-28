@@ -7,12 +7,17 @@ Each subfolder is its own self-contained Angular CLI project (own
 here, treat each one as a standalone app.
 
 - **mod-a/** — the NgRx Signal Store demo. Runs standalone with its own nav
-  (Counter / Todos), and also exposes its route table as a native-federation
-  **remote** (`./routes`), so a host can mount `counter`/`todos` as child
-  routes under its own path prefix.
-- **shell/** — a minimal host app. Has two menu items, `a` and `b`: `a` is a
-  lazy route that loads mod-a's routes as a federated remote; `b` is a plain
-  local route with no remote involved.
+  (Counter / Todos), and also exposes both its `AppComponent` (`./Component`)
+  and its route table (`./routes`) as native-federation **remotes**, so a
+  host can mount mod-a's whole nav-plus-screens as child routes under its
+  own path prefix.
+- **shell/** — a minimal host app. Its menu is built from
+  `shell/src/app/remote-modules.ts`, a small config listing the remotes it
+  knows about (currently just `mod-a`) — each entry becomes both a route
+  (named after the module, lower case) and a capitalized menu label. `Intro`
+  is a fixed first entry, a plain local route with no remote involved;
+  `Mod-a` is derived from that config and lazy-loads mod-a as a federated
+  remote.
 
 ## How the two are wired together
 
@@ -28,14 +33,18 @@ the shell where each remote is running:
 This is a plain static asset, not baked into the JS bundle, so it can be
 edited (or swapped per environment) without rebuilding the shell. It is only
 read to resolve a remote's URL — nothing is fetched from mod-a until you
-actually navigate to route `a` in the shell, so start order between the two
+actually navigate to its route in the shell, so start order between the two
 apps does not matter, only that mod-a is running by the time you navigate.
 
-`shell/src/app/app.routes.ts` mounts mod-a's exposed routes under `a`:
+`shell/src/app/app.routes.ts` builds one route per entry in
+`remote-modules.ts`, path named after the module (`mod-a`), mounting both the
+remote's own `AppComponent` (so its nav renders) and its routes as that
+component's children:
 
 ```ts
 {
-  path: 'a',
+  path: 'mod-a',
+  loadComponent: () => loadRemoteModule('mod-a', './Component').then(m => m.AppComponent),
   loadChildren: () => loadRemoteModule('mod-a', './routes').then(m => m.routes),
 }
 ```
@@ -141,12 +150,13 @@ So when deploying:
    ```
 
    Open http://localhost:4200 — you should see a "Shell" heading and a nav
-   with two links, `a` and `b`.
+   with two links, `Intro` (the default landing route) and `Mod-a`.
 
-4. Click **b**. A small local "Route b" screen renders — no remote involved.
+4. `Intro` is already showing — a small local screen, no remote involved.
 
-5. Click **a**. mod-a's Counter/Todos demo should render inline, now under
-   the shell's own nav, with URLs like `localhost:4200/a/counter`.
+5. Click **Mod-a**. mod-a's own AppComponent, including its Counter/Todos
+   nav, should render inline under the shell's own nav, with URLs like
+   `localhost:4200/mod-a/counter`.
 
 6. Things worth checking while you're in there:
    - Browser console: no errors.
@@ -161,7 +171,7 @@ So when deploying:
    - Counter/Todos state inside the loaded demo should behave exactly as it
      does when visiting mod-a directly on :4201.
 
-### If route `a` fails to load mod-a
+### If route `mod-a` fails to load mod-a
 
 The most likely cause, by far: `shell/src/assets/federation.manifest.json`
 is pointing at mod-a's real dev-server port (`4201`) instead of its

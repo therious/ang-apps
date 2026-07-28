@@ -20,13 +20,13 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render a persistent nav with Intro first, then a', () => {
+  it('should render a persistent nav with Intro first, then the configured remotes', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const links = Array.from(compiled.querySelectorAll('nav a')).map((a) =>
       a.textContent?.trim(),
     );
-    expect(links).toEqual(['Intro', 'a']);
+    expect(links).toEqual(['Intro', 'Mod-a']);
   });
 });
