@@ -1,10 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      // An empty route table, not the real ./app.routes: that file pulls in
+      // loadRemoteModule from @angular-architects/native-federation, an
+      // ESM-only package the webpack-based karma builder cannot parse.
+      // routerLink only needs a Router present to render, not a live match.
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
@@ -14,10 +20,13 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should list mod-a as a known remote module', () => {
+  it('should render a persistent nav with links to a and b', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('mod-a');
+    const links = Array.from(compiled.querySelectorAll('nav a')).map((a) =>
+      a.textContent?.trim(),
+    );
+    expect(links).toEqual(['a', 'b']);
   });
 });

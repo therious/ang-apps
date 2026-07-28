@@ -1,13 +1,8 @@
 <h1>Shell</h1>
 
-<h2>Known remote modules</h2>
-<ul>
-  <li *ngFor="let mod of remoteModules">
-    {{ mod.name }}
-    <button type="button" (click)="load(mod)">Load</button>
-  </li>
-</ul>
+<nav>
+  <a routerLink="a" routerLinkActive="active">a</a>
+  <a routerLink="b" routerLinkActive="active">b</a>
+</nav>
 
-<p *ngIf="errorMessage">{{ errorMessage }}</p>
-
-<ng-container #outlet></ng-container>
+<router-outlet />
