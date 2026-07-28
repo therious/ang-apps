@@ -14,5 +14,26 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     </nav>
     <router-outlet />
   `,
+  styles: [
+    `
+      nav {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #ccc;
+      }
+      nav a {
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        text-decoration: none;
+        color: inherit;
+      }
+      nav a.active {
+        background: #1976d2;
+        color: white;
+      }
+    `,
+  ],
 })
 export class AppComponent {}
