@@ -53,7 +53,8 @@
 						"target": "mod-a:serve-original:development",
 						"rebuildDelay": 0,
 						"dev": true,
-						"port": 5201
+						"port": 5201,
+						"open": false
 					}
 				},
 				"esbuild": {

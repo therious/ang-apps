@@ -33,7 +33,8 @@
 						"target": "shell:serve-original:development",
 						"rebuildDelay": 0,
 						"dev": true,
-						"port": 5200
+						"port": 5200,
+						"open": false
 					}
 				},
 				"extract-i18n": {
