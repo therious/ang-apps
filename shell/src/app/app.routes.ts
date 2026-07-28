@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 import { loadRemoteModule } from '@angular-architects/native-federation';
-import { BComponent } from './b/b.component';
+import { IntroComponent } from './intro/intro.component';
 
 export const routes: Routes = [
+  { path: 'intro', component: IntroComponent },
   {
     path: 'a',
     // "./Component" is mod-a's own AppComponent -- its nav plus a
@@ -14,6 +15,5 @@ export const routes: Routes = [
     loadChildren: () =>
       loadRemoteModule('mod-a', './routes').then((m) => m.routes),
   },
-  { path: 'b', component: BComponent },
-  { path: '', redirectTo: 'a', pathMatch: 'full' },
+  { path: '', redirectTo: 'intro', pathMatch: 'full' },
 ];
