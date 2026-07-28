@@ -12,3 +12,4 @@ shell/tsconfig.federation.json
 # misc
 .DS_Store
 *.log
+.idea/

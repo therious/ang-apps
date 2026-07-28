@@ -9,7 +9,7 @@ module.exports = withNativeFederation({
     // generates tsconfig.federation.json by filtering entry points whose
     // fileName starts with ".", so a "./"-prefixed path yields an empty
     // include array and TS18003 ("No inputs were found").
-    './Component': 'src/app/app.component.ts',
+    './routes': 'src/app/app.routes.ts',
   },
 
   shared: {
